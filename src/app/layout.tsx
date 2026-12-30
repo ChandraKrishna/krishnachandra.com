@@ -5,30 +5,47 @@ import { Footer } from '@/components/layout/Footer';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 import { siteMetadata } from '@/content/siteMetadata';
+import { projects } from '@/content/projects';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || siteMetadata.url;
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || siteMetadata.url).replace(/\/+$/, '');
 const faviconUrl = '/favicon-96x96.png';
 const analyticsId = process.env.PUBLIC_ANALYTICS_ID?.trim();
+const heatometer = projects.find((project) => project.slug === 'heatometer');
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
       name: 'Krishna Chandra',
-      url: siteMetadata.url,
-      image: `${siteMetadata.url}/icon-512.png`,
-      jobTitle: 'Performance Engineering Leader',
+      url: siteUrl,
+      image: `${siteUrl}/icon-512.png`,
+      jobTitle: 'Performance Engineering Leader and Android App Developer',
       sameAs: ['https://www.linkedin.com/in/krishnachandraofficial/'],
-      knowsAbout: siteMetadata.keywords.slice(1, 14),
+      knowsAbout: ['Performance engineering', 'Load and scalability testing', 'JMeter', 'LoadRunner', 'Observability', 'Android app development'],
     },
     {
       '@type': 'ProfessionalService',
-      name: 'Krishna Chandra Design & Digital Services',
-      url: siteMetadata.url,
+      '@id': `${siteUrl}/#professional-services`,
+      name: 'Krishna Chandra Design and Digital Services',
+      url: siteUrl,
       description: siteMetadata.description,
       areaServed: 'India',
-      serviceType: siteMetadata.keywords.slice(14),
+      provider: { '@id': `${siteUrl}/#person` },
+      serviceType: ['Performance engineering', 'Website creation', 'Android app development', 'Brand and packaging design'],
     },
+    ...(heatometer?.websiteUrl ? [{
+      '@type': 'SoftwareApplication',
+      '@id': `${heatometer.websiteUrl}#app`,
+      name: 'HeatoMeter',
+      applicationCategory: 'Tools',
+      operatingSystem: 'Android 7.0+',
+      description: heatometer.summary,
+      url: heatometer.websiteUrl,
+      downloadUrl: heatometer.storeUrl,
+      image: heatometer.image ? `${siteUrl}${heatometer.image}` : undefined,
+      author: { '@id': `${siteUrl}/#person` },
+    }] : []),
   ],
 };
 
@@ -50,12 +67,13 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    url: '/',
+    url: siteUrl,
     siteName: 'Krishna Chandra',
     title: siteMetadata.title,
     description: siteMetadata.description,
+    images: [{ url: '/icon-512.png', width: 512, height: 512, alt: 'Krishna Chandra portfolio' }],
   },
-  twitter: { card: 'summary', title: siteMetadata.title, description: siteMetadata.description },
+  twitter: { card: 'summary_large_image', title: siteMetadata.title, description: siteMetadata.description, images: ['/icon-512.png'] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
