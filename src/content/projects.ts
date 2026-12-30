@@ -2,6 +2,24 @@ import type { Project } from '@/types/project';
 
 export const projects: Project[] = [
   {
+    slug: 'heatometer',
+    title: 'HeatoMeter',
+    category: 'Android Product',
+    status: 'Live on Google Play',
+    period: 'Independent product',
+    organization: 'Independent',
+    role: 'Developer & Owner',
+    websiteUrl: 'https://heatometer.krishnachandra.com/',
+    storeUrl: 'https://play.google.com/store/apps/details?id=com.app.heatometer',
+    image: '/images/heatometer-dashboard.png',
+    imageAlt: 'HeatoMeter Android dashboard with battery temperature and screen-time information',
+    summary: 'Created and launched an Android phone-health app that makes battery temperature, screen-time patterns, and practical device guidance easier to understand.',
+    problem: 'Android users can find battery, thermal, and usage signals difficult to interpret. HeatoMeter brings these everyday indicators together in a clear, privacy-conscious experience.',
+    solution: 'Built an on-device experience for live battery temperature and history, screen-time trends, configurable alerts, and premium phone health and optimization insights.',
+    stack: ['Android', 'Mobile product', 'Privacy-first design'],
+    features: ['Developed and launched HeatoMeter as an independent product', 'Monitors battery temperature, charging, voltage, and battery status', 'Summarizes screen time and foreground app usage on device', 'Provides optional health checks and prioritized optimization guidance', 'Designed the product so health readings and usage calculations remain on device'],
+  },
+  {
     slug: 'oracle-inform-suite',
     title: 'Oracle Inform Suite',
     category: 'Enterprise Healthcare',

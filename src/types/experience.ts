@@ -1,1 +1,1 @@
-export interface Experience { company: string; role: string; period: string; location: string; summary: string; responsibilities: string[]; tools: string[]; }
+export interface Experience { company: string; role: string; period: string; startMonth: string; endMonth?: string; location: string; industries?: string[]; summary: string; responsibilities: string[]; tools: string[]; }

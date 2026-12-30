@@ -5,7 +5,7 @@ export function pageMetadata(title: string, description: string, path: string): 
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path },
-    twitter: { title, description },
+    openGraph: { type: 'website', title, description, url: path, siteName: 'Krishna Chandra', images: [{ url: '/icon-512.png', width: 512, height: 512, alt: 'Krishna Chandra portfolio' }] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/icon-512.png'] },
   };
 }
